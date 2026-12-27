@@ -1,0 +1,326 @@
+
+body {
+    font-family: Arial, sans-serif;
+    /* background-color:#a1c4fd; */
+    /* background: linear-gradient(135deg, #d8d5f8, #a1c4fd); */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Login and Registration Background */
+.login-body,
+.register-body {
+    background-image: url("background\ image.webp");
+}
+
+/* To-Do List Background */
+.todo-body {
+    background-image: url("todolistimage.webp");
+    width: 90%;
+}
+
+
+/* Registration Form */
+
+.form-container {
+    width: 400px;
+    margin: 20px auto;
+    background-color:#ddd;
+    /* background-color:#d8d5f8; */
+
+    padding: 25px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+}
+
+.form-title {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+.registration-form label {
+    font-size: 14px;
+    color: #333; ;
+    font-weight: 20px;
+}
+
+
+.registration-form input[type="text"],
+.registration-form input[type="email"],
+.registration-form input[type="password"],
+.registration-form input[type="tel"],
+.registration-form input[type="date"] {
+    width: 100%;
+    padding: 9px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+
+/* Input Focus */
+.registration-form input:focus,
+.registration-form select:focus,
+.registration-form textarea:focus {
+    border-color: #2563eb;
+    outline: 1px solid #93c5fd;
+}
+
+
+/* Error Message */
+.error {
+    color: red;
+    font-size: 12px;
+}
+
+
+/* City Dropdown */
+.city-input {
+    width: 100%;
+    padding: 9px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+
+/* Address Field */
+.address-input {
+    width: 100%;
+    height: 70px;
+    padding: 9px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+
+/* Gender Options */
+.gender-options {
+    margin-top: 10px;
+}
+
+.gender-options label {
+    margin-right: 20px;
+}
+
+
+/* Terms Section */
+
+.terms-section {
+    margin-top: 5px;
+}
+
+
+/* Register Button */
+
+.register-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #2878d0;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.register-btn:hover {
+    background-color: #1c5fa8;
+}
+
+
+
+/* Login Page CSS */
+.login-container {
+    width: 400px;
+    margin: 100px auto;
+    background-color:#ddd;
+
+    padding: 25px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+}
+
+.login-title {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+.login-form label {
+    font-size: 14px;
+    color: #333;
+}
+
+
+/* Login Input Fields */
+
+.login-email-input,
+.login-password-input {
+    width: 100%;
+    padding: 9px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+
+/* Login Input Focus */
+
+.login-form input:focus {
+    border-color: #2563eb;
+    outline: 1px solid #93c5fd;
+}
+
+/* Login Button */
+.login-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #2878d0;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background-color: #1c5fa8;
+}
+
+
+/* Registration and Login Link */
+
+.register-link {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.register-link a {
+    color: #2878d0;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+
+
+
+/* To-Do List CSS */
+
+
+.todo-container {
+    width: 500px;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 100px auto;
+    background-color:peachpuff;
+    padding: 25px; 
+    border: 4px solid #ddd;
+    border-radius: 8px;
+}
+
+/* Header */
+
+.todo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.todo-title {
+    color: #333;
+    font-size: 40px;
+}
+
+
+/* Task Input Section */
+
+.task-input-section {
+    display: flex;
+    gap: 10px;
+}
+
+.task-input {
+    width: 100%;
+    min-width:50;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.task-input:focus {
+    border-color: #2563eb;
+    outline: 1px solid #93c5fd;
+}
+
+/* Buttons */
+.add-task-btn,
+.edit-btn,
+.delete-btn,
+.logout-btn {
+    padding: 9px 12px;
+    background-color: #2878d0;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.add-task-btn:hover,
+.edit-btn:hover {
+    background-color: #1c5fa8;
+}
+
+.delete-btn,
+.logout-btn {
+    background-color: #dc3545;
+}
+
+/* Task List */
+
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+/* Individual Task */
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.task-text {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+/* Completed Task */
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}

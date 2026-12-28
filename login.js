@@ -1,78 +1,79 @@
-// Password Hash Function
+function loginUser(event) {
 
-async function hashPassword(password) {
-  let data = new TextEncoder().encode(password);
-  //TextEncoder string ko UTF-8 bytes mein convert karta hai.
+    event.preventDefault();
 
-  let hash = await crypto.subtle.digest("SHA-256", data);
+    let email = document.getElementById("loginEmail")
+        .value.trim().toLowerCase();
 
-  return Array.from(new Uint8Array(hash))
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("");
+    let accessCode = document.getElementById("loginPassword").value;
 
-  // crypto — Browser ki built-in Web Crypto API hai.
-  // subtle — Cryptographic operations perform karne ke liye interface hai.
-  // digest() — Data ka hash generate karta hai.
-  // "SHA-256" — Hashing algorithm ka naam hai.
-}
+    document.getElementById("loginEmailError").innerText = "";
+    document.getElementById("loginPasswordError").innerText = "";
 
-async function loginUser(event) {
-  event.preventDefault();
+    let isValid = true;
 
-  let email = document.getElementById("loginEmail").value;
-  let password = document.getElementById("loginPassword").value;
+    // Email Validation
 
-  document.getElementById("loginEmailError").innerText = "";
-  document.getElementById("loginPasswordError").innerText = "";
+    if (email === "") {
 
-  let isValid = true;
+        document.getElementById("loginEmailError").innerText =
+            "Please enter your demo email";
 
-  if (email.trim() === "") {
-    document.getElementById("loginEmailError").innerText =
-      "Please enter your email";
+        isValid = false;
 
-    isValid = false;
-  } else if (!email.includes("@") || !email.includes(".")) {
-    document.getElementById("loginEmailError").innerText =
-      "Please enter a valid email";
+    } else if (!/^[a-z0-9._-]+@example\.com$/.test(email)) {
 
-    isValid = false;
-  }
+        document.getElementById("loginEmailError").innerText =
+            "Please use an @example.com demo email";
 
-  if (password.trim() === "") {
-    document.getElementById("loginPasswordError").innerText =
-      "Please enter your password";
+        isValid = false;
+    }
 
-    isValid = false;
-  }
+    // Demo Access Code Validation
 
-  if (isValid === true) {
-    let users = JSON.parse(localStorage.getItem("users")) || [];
+    if (accessCode !== "DEMO123") {
 
-    let passwordHash = await hashPassword(password);
+        document.getElementById("loginPasswordError").innerText =
+            "Invalid demo access code";
+
+        isValid = false;
+    }
+
+    if (!isValid) {
+        return;
+    }
+
+    // Get Registered Users
+
+    let users = JSON.parse(
+        localStorage.getItem("demoUsers")
+    ) || [];
+
+    // Find Registered User
 
     let user = users.find(
-      (user) =>
-        user.email.trim().toLowerCase() === email.trim().toLowerCase() &&
-        user.passwordHash === passwordHash,
+        user => user.email === email
     );
 
     if (user) {
-      localStorage.setItem(
-        "loggedInUser",
-        JSON.stringify({
-          name: user.name,
-          email: user.email,
-        }),
-      );
 
-      alert("Login Successfully");
+        localStorage.setItem(
+            "demoLoggedInUser",
+            JSON.stringify({
+                name: user.name,
+                email: user.email
+            })
+        );
 
-      document.getElementById("loginForm").reset();
+        alert("Demo Login Successfully");
 
-      window.location.href = "todo.html";
+        document.getElementById("loginForm").reset();
+
+        window.location.href = "todo.html";
+
     } else {
-      alert("Invalid Email or Password");
+
+        document.getElementById("loginEmailError").innerText =
+            "Demo account not found. Please register first.";
     }
-  }
 }

@@ -1,29 +1,44 @@
+// Get Logged-in Demo User
+
+let loggedInUser = null;
+
+try {
+    loggedInUser = JSON.parse(
+        localStorage.getItem("demoLoggedInUser")
+    );
+} catch (error) {
+    loggedInUser = null;
+}
 
 
-let loggedInUser = JSON.parse(
-    localStorage.getItem("loggedInUser")
-);
+// Check Login
 
+if (!loggedInUser || !loggedInUser.email) {
 
-if (!loggedInUser) {
-    window.location.href = "index.html";
+    window.location.replace("index.html");
+
 } else {
+
     document.getElementById("welcomeUser").innerText =
         "Welcome, " + loggedInUser.name;
 }
 
 
+// Create Separate Task Key for Every User
 
-let taskKey = loggedInUser
-    ? "tasks_" + loggedInUser.email
+let taskKey = loggedInUser && loggedInUser.email
+    ? "demo_tasks_" + loggedInUser.email
     : null;
 
+
+// Get Saved Tasks
 
 let tasks = taskKey
     ? JSON.parse(localStorage.getItem(taskKey)) || []
     : [];
 
 
+// Get HTML Elements
 
 let taskInput = document.getElementById("taskInput");
 
@@ -32,174 +47,206 @@ let taskList = document.getElementById("taskList");
 let taskError = document.getElementById("taskError");
 
 
+// Save Tasks in LocalStorage
+
 function saveTasks() {
+
     if (taskKey) {
-        localStorage.setItem(taskKey, JSON.stringify(tasks));
+
+        localStorage.setItem(
+            taskKey,
+            JSON.stringify(tasks)
+        );
     }
 }
 
 
+// Add Task
 
 function addTask() {
-  let task = taskInput.value.trim();
 
-  taskError.innerText = "";
-
-
-
-  if (task === "") {
-    taskError.innerText = "Please enter your task";
-
-    return;
-  }
-
-
-  let taskData = {
-    text: task,
-
-    completed: false,
-  };
-
-
-  tasks.push(taskData);
-
-
-  saveTasks();
-
-
-
-  displayTasks();
-
-
-
-  taskInput.value = "";
-}
-
-
-
-function displayTasks() {
-
-
-  taskList.innerHTML = "";
-
-
-  tasks.forEach((task, index) => {
-
-
-    let li = document.createElement("li");
-
-    li.className = "task-item";
-
-    
-
-    let checkbox = document.createElement("input");
-
-    checkbox.type = "checkbox";
-
-    checkbox.checked = task.completed;
-
-    checkbox.addEventListener("change", function () {
-      checkTask(index);
-    });
-
-  
-
-    let span = document.createElement("span");
-
-    span.innerText = task.text;
-
-    span.className = "task-text";
-
-
-    if (task.completed === true) {
-      span.classList.add("completed");
+    if (!taskKey) {
+        return;
     }
 
+    let task = taskInput.value.trim();
 
-    let editBtn = document.createElement("button");
+    taskError.innerText = "";
 
-    editBtn.innerText = "Edit";
+    if (task === "") {
 
-    editBtn.className = "edit-btn";
+        taskError.innerText = "Please enter your task";
 
-    editBtn.addEventListener("click", function () {
-      editTask(index);
-    });
+        return;
+    }
 
+    let taskData = {
+        text: task,
+        completed: false
+    };
 
-
-    let deleteBtn = document.createElement("button");
-
-    deleteBtn.innerText = "Delete";
-
-    deleteBtn.className = "delete-btn";
-
-    deleteBtn.addEventListener("click", function () {
-      deleteTask(index);
-    });
-
-
-
-    li.appendChild(checkbox);
-
-    li.appendChild(span);
-
-    li.appendChild(editBtn);
-
-    li.appendChild(deleteBtn);
-
-
-
-    taskList.appendChild(li);
-  });
-}
-
-
-
-function deleteTask(index) {
-  tasks.splice(index, 1);
-
-  saveTasks();
-
-  displayTasks();
-}
-
-
-
-function editTask(index) {
-  let updatedTask = prompt("Edit your task", tasks[index].text);
-
-
-  if (updatedTask !== null && updatedTask.trim() !== "") {
-    tasks[index].text = updatedTask.trim();
+    tasks.push(taskData);
 
     saveTasks();
 
     displayTasks();
-  }
+
+    taskInput.value = "";
 }
 
 
+// Display Tasks
+
+function displayTasks() {
+
+    taskList.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+
+        // Create List Item
+
+        let li = document.createElement("li");
+
+        li.className = "task-item";
+
+
+        // Create Checkbox
+
+        let checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+
+        checkbox.checked = task.completed;
+
+        checkbox.addEventListener("change", function () {
+
+            checkTask(index);
+
+        });
+
+
+        // Create Task Text
+
+        let span = document.createElement("span");
+
+        span.innerText = task.text;
+
+        span.className = "task-text";
+
+        if (task.completed === true) {
+
+            span.classList.add("completed");
+        }
+
+
+        // Create Edit Button
+
+        let editBtn = document.createElement("button");
+
+        editBtn.innerText = "Edit";
+
+        editBtn.className = "edit-btn";
+
+        editBtn.addEventListener("click", function () {
+
+            editTask(index);
+
+        });
+
+
+        // Create Delete Button
+
+        let deleteBtn = document.createElement("button");
+
+        deleteBtn.innerText = "Delete";
+
+        deleteBtn.className = "delete-btn";
+
+        deleteBtn.addEventListener("click", function () {
+
+            deleteTask(index);
+
+        });
+
+
+        // Add Elements to List Item
+
+        li.appendChild(checkbox);
+
+        li.appendChild(span);
+
+        li.appendChild(editBtn);
+
+        li.appendChild(deleteBtn);
+
+
+        // Add List Item to Task List
+
+        taskList.appendChild(li);
+
+    });
+}
+
+
+// Delete Task
+
+function deleteTask(index) {
+
+    tasks.splice(index, 1);
+
+    saveTasks();
+
+    displayTasks();
+}
+
+
+// Edit Task
+
+function editTask(index) {
+
+    let updatedTask = prompt(
+        "Edit your task",
+        tasks[index].text
+    );
+
+    if (updatedTask !== null && updatedTask.trim() !== "") {
+
+        tasks[index].text = updatedTask.trim();
+
+        saveTasks();
+
+        displayTasks();
+    }
+}
+
+
+// Complete or Incomplete Task
 
 function checkTask(index) {
-  tasks[index].completed = !tasks[index].completed;
 
-  saveTasks();
+    tasks[index].completed = !tasks[index].completed;
 
-  displayTasks();
+    saveTasks();
+
+    displayTasks();
 }
 
+
+// Logout User
 
 function logoutUser() {
-  localStorage.removeItem("loggedInUser");
 
-  alert("Logout Successfully");
+    localStorage.removeItem("demoLoggedInUser");
 
-  window.location.href = "index.html";
+    alert("Logout Successfully");
+
+    window.location.replace("index.html");
 }
 
 
+// Display Saved Tasks
 
-if (loggedInUser) {
-  displayTasks();
+if (taskKey) {
+
+    displayTasks();
 }

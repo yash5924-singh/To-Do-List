@@ -1,147 +1,119 @@
-let today = new Date();
-let year = today.getFullYear();
-let month = String(today.getMonth() + 1).padStart(2, "0");
-let day = String(today.getDate()).padStart(2, "0");
+function validateForm(event) {
 
-let currentDate = `${year}-${month}-${day}`;
-// let currentDate = `${dat}-${month}-${year}`;
+    event.preventDefault();
 
-document.getElementById("dob").max = currentDate;
+    // Get Form Values
 
-async function hashPassword(password) {
-  let data = new TextEncoder().encode(password);
+    let name = document.getElementById("name").value.trim();
 
-  let hash = await crypto.subtle.digest("SHA-256", data);
+    let email = document.getElementById("email")
+        .value.trim().toLowerCase();
 
-  return Array.from(new Uint8Array(hash))
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("");
-}
+    let accessCode = document.getElementById("password").value;
 
-async function validateForm(event) {
-  event.preventDefault();
+    let checkbox = document.getElementById("terms").checked;
 
-  let name = document.getElementById("name").value;
-  let email = document.getElementById("email").value;
-  let password = document.getElementById("password").value;
-  let phone = document.getElementById("phone").value;
-  let dob = document.getElementById("dob").value;
-  let gender = document.querySelector('input[name="gender"]:checked');
-  let city = document.getElementById("city").value;
-  let checkbox = document.getElementById("terms").checked;
+    // Clear Previous Errors
 
-  document.getElementById("nameError").innerText = "";
-  document.getElementById("emailError").innerText = "";
-  document.getElementById("passwordError").innerText = "";
-  document.getElementById("phoneError").innerText = "";
-  document.getElementById("dobError").innerText = "";
-  document.getElementById("genderError").innerText = "";
-  document.getElementById("cityError").innerText = "";
-  document.getElementById("checkboxError").innerText = "";
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("emailError").innerText = "";
+    document.getElementById("passwordError").innerText = "";
+    document.getElementById("checkboxError").innerText = "";
 
-  let isValid = true;
+    let isValid = true;
 
-  if (name.trim() === "") {
-    document.getElementById("nameError").innerText = "Please enter your name";
+    // Name Validation
 
-    isValid = false;
-  }
+    if (name === "") {
 
-  if (email.trim() === "") {
-    document.getElementById("emailError").innerText = "Please enter your email";
+        document.getElementById("nameError").innerText =
+            "Please enter your demo name";
 
-    isValid = false;
-  } else if (!email.includes("@") || !email.includes(".")) {
-    document.getElementById("emailError").innerText =
-      "Please enter a valid email";
+        isValid = false;
+    }
 
-    isValid = false;
-  }
+    // Email Validation
 
-  if (password.length < 6) {
-    document.getElementById("passwordError").innerText =
-      "Password must be at least 6 characters";
+    if (email === "") {
 
-    isValid = false;
-  }
+        document.getElementById("emailError").innerText =
+            "Please enter your demo email";
 
-  if (phone.trim() === "") {
-    document.getElementById("phoneError").innerText =
-      "Please enter your phone number";
+        isValid = false;
 
-    isValid = false;
-  } else if (!/^[6-9][0-9]{9}$/.test(phone)) {
-    document.getElementById("phoneError").innerText =
-      "Please enter a valid phone number";
+    } else if (!/^[a-z0-9._-]+@example\.com$/.test(email)) {
 
-    isValid = false;
-  }
+        document.getElementById("emailError").innerText =
+            "Please use an @example.com demo email";
 
-  if (dob === "") {
-    document.getElementById("dobError").innerText =
-      "Please select your date of birth";
+        isValid = false;
+    }
 
-    isValid = false;
-  } else if (dob > currentDate) {
-    document.getElementById("dobError").innerText =
-      "Date of birth cannot be in the future";
+    // Demo Access Code Validation
 
-    isValid = false;
-  }
+    if (accessCode !== "DEMO123") {
 
-  if (gender === null) {
-    document.getElementById("genderError").innerText =
-      "Please select your gender";
+        document.getElementById("passwordError").innerText =
+            "Invalid demo access code";
 
-    isValid = false;
-  }
+        isValid = false;
+    }
 
-  if (city === "") {
-    document.getElementById("cityError").innerText = "Please select your city";
+    // Checkbox Validation
 
-    isValid = false;
-  }
+    if (checkbox === false) {
 
-  if (checkbox === false) {
-    document.getElementById("checkboxError").innerText =
-      "Please accept terms and conditions";
+        document.getElementById("checkboxError").innerText =
+            "Please confirm that you understand this is a demo";
 
-    isValid = false;
-  }
+        isValid = false;
+    }
 
-  if (isValid === true) {
-    let users = JSON.parse(localStorage.getItem("users")) || [];
+    if (!isValid) {
+        return;
+    }
+
+    // Get Existing Users
+
+    let users = JSON.parse(
+        localStorage.getItem("demoUsers")
+    ) || [];
+
+    // Check Duplicate Email
 
     let existingUser = users.find(
-      (user) => user.email.trim().toLowerCase() === email.trim().toLowerCase(),
+        user => user.email === email
     );
 
     if (existingUser) {
-      document.getElementById("emailError").innerText =
-        "Email is already registered";
 
-      return;
+        document.getElementById("emailError").innerText =
+            "Demo email is already registered";
+
+        return;
     }
 
+    // Create User Object
+
     let userData = {
-      name: name.trim(),
-      email: email.trim().toLowerCase(),
-      passwordHash: await hashPassword(password),
-      phone: phone,
-      dob: dob,
-      gender: gender.value,
-      city: city,
-      terms: checkbox,
+        name: name,
+        email: email
     };
+
+    // Add New User
 
     users.push(userData);
 
-    localStorage.setItem("users", JSON.stringify(users));
+    // Save Users in LocalStorage
 
-    alert("User Registered Successfully");
+    localStorage.setItem(
+        "demoUsers",
+        JSON.stringify(users)
+    );
+
+    alert("Demo Registration Successfully");
 
     document.getElementById("registrationForm").reset();
 
     window.location.href = "index.html";
-  }
 }

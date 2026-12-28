@@ -1,40 +1,52 @@
-
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
 
-    <meta name="google-site-verification" content="YiZcvYYcc5L_Ryu4Mm1UiGINOqGRDGP4QvKRCAYxOKo" />
+    <meta name="google-site-verification"
+        content="YiZcvYYcc5L_Ryu4Mm1UiGINOqGRDGP4QvKRCAYxOKo" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>User Login</title>
+    <title>To-Do Manager | Demo Login</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="login-body">
 
     <div class="login-container">
 
-        <h2 class="login-title">User Login</h2>
+        <h2 class="login-title">To-Do Manager Login</h2>
+
+        <p class="register-link">
+            Educational demo by Yash Singh.
+            Please use dummy information only.
+            Do not enter real passwords or personal details.
+        </p>
 
         <form class="login-form" id="loginForm"
-            onsubmit="loginUser(event)" novalidate>
+            onsubmit="loginUser(event)" method="post" novalidate>
 
-            <label for="loginEmail">Email:</label>
+            <label for="loginEmail">Demo Email:</label>
+
             <input type="email" id="loginEmail"
                 class="login-email-input"
-                placeholder="Enter your email">
+                placeholder="demo@example.com">
 
             <span id="loginEmailError" class="error"></span>
+
             <br><br>
 
-            <label for="loginPassword">Password:</label>
-            <input type="password" id="loginPassword"
+            <label for="loginPassword">Demo Access Code:</label>
+
+            <input type="text" id="loginPassword"
                 class="login-password-input"
-                placeholder="Enter your password">
+                value="DEMO123" readonly>
 
             <span id="loginPasswordError" class="error"></span>
+
             <br><br>
 
             <button type="submit" class="login-btn">
@@ -42,7 +54,7 @@
             </button>
 
             <p class="register-link">
-                Don't have an account?
+                Don't have a demo account?
                 <a href="register.html">Register Now</a>
             </p>
 
@@ -53,4 +65,5 @@
     <script src="login.js"></script>
 
 </body>
+
 </html>

@@ -1,24 +1,29 @@
-// Get currently logged-in user
 
-let loggedInUser = localStorage.getItem("loggedInUser");
 
-// Check user is logged in or not
+let loggedInUser = JSON.parse(
+    localStorage.getItem("loggedInUser")
+);
+
 
 if (!loggedInUser) {
-  window.location.href = "index.html"; 
+    window.location.href = "index.html";
 } else {
-  document.getElementById("welcomeUser").innerText = "Welcome, " + loggedInUser;
+    document.getElementById("welcomeUser").innerText =
+        "Welcome, " + loggedInUser.name;
 }
 
-// Create separate storage key for each user
 
-let taskKey = "tasks_" + loggedInUser;
 
-// Get existing tasks from LocalStorage
+let taskKey = loggedInUser
+    ? "tasks_" + loggedInUser.email
+    : null;
 
-let tasks = JSON.parse(localStorage.getItem(taskKey)) || [];
 
-// Select HTML elements
+let tasks = taskKey
+    ? JSON.parse(localStorage.getItem(taskKey)) || []
+    : [];
+
+
 
 let taskInput = document.getElementById("taskInput");
 
@@ -26,20 +31,21 @@ let taskList = document.getElementById("taskList");
 
 let taskError = document.getElementById("taskError");
 
-// 1. Save Tasks Function
 
 function saveTasks() {
-  localStorage.setItem(taskKey, JSON.stringify(tasks));
+    if (taskKey) {
+        localStorage.setItem(taskKey, JSON.stringify(tasks));
+    }
 }
 
-// 2. Add Task Function
+
 
 function addTask() {
   let task = taskInput.value.trim();
 
   taskError.innerText = "";
 
-  // Check empty input
+
 
   if (task === "") {
     taskError.innerText = "Please enter your task";
@@ -47,7 +53,6 @@ function addTask() {
     return;
   }
 
-  // Create task object
 
   let taskData = {
     text: task,
@@ -55,40 +60,37 @@ function addTask() {
     completed: false,
   };
 
-  // Add task into array
 
   tasks.push(taskData);
 
-  // Save tasks in LocalStorage
 
   saveTasks();
 
-  // Display updated tasks
+
 
   displayTasks();
 
-  // Clear input field
+
 
   taskInput.value = "";
 }
 
-// 3. Display Tasks Function
+
 
 function displayTasks() {
-  // Clear previous list
+
 
   taskList.innerHTML = "";
 
-  // Display all tasks
 
   tasks.forEach((task, index) => {
-    // Create list item
+
 
     let li = document.createElement("li");
 
     li.className = "task-item";
 
-    // Create checkbox
+    
 
     let checkbox = document.createElement("input");
 
@@ -100,7 +102,7 @@ function displayTasks() {
       checkTask(index);
     });
 
-    // Create task text
+  
 
     let span = document.createElement("span");
 
@@ -108,13 +110,11 @@ function displayTasks() {
 
     span.className = "task-text";
 
-    // Apply completed class
 
     if (task.completed === true) {
       span.classList.add("completed");
     }
 
-    // Create Edit Button
 
     let editBtn = document.createElement("button");
 
@@ -126,7 +126,7 @@ function displayTasks() {
       editTask(index);
     });
 
-    // Create Delete Button
+
 
     let deleteBtn = document.createElement("button");
 
@@ -138,7 +138,7 @@ function displayTasks() {
       deleteTask(index);
     });
 
-    // Add elements inside li
+
 
     li.appendChild(checkbox);
 
@@ -148,13 +148,13 @@ function displayTasks() {
 
     li.appendChild(deleteBtn);
 
-    // Add li inside taskList
+
 
     taskList.appendChild(li);
   });
 }
 
-// 4. Delete Task Function
+
 
 function deleteTask(index) {
   tasks.splice(index, 1);
@@ -164,12 +164,11 @@ function deleteTask(index) {
   displayTasks();
 }
 
-// 5. Edit Task Function
+
 
 function editTask(index) {
   let updatedTask = prompt("Edit your task", tasks[index].text);
 
-  // Check updated task
 
   if (updatedTask !== null && updatedTask.trim() !== "") {
     tasks[index].text = updatedTask.trim();
@@ -180,7 +179,7 @@ function editTask(index) {
   }
 }
 
-// 6. Check / Uncheck Task Function
+
 
 function checkTask(index) {
   tasks[index].completed = !tasks[index].completed;
@@ -190,7 +189,6 @@ function checkTask(index) {
   displayTasks();
 }
 
-// 7. Logout Function
 
 function logoutUser() {
   localStorage.removeItem("loggedInUser");
@@ -200,7 +198,7 @@ function logoutUser() {
   window.location.href = "index.html";
 }
 
-// Display saved tasks when page loads
+
 
 if (loggedInUser) {
   displayTasks();
